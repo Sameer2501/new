@@ -1,98 +1,111 @@
+import { StyleSheet, Text, View,TouchableOpacity,FlatList } from 'react-native'
+import React from 'react'
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { TextInput } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import AntDesign from '@expo/vector-icons/AntDesign';
+import {phoneData} from'../../assets/dataset/phoneData';
+import IconCard from '../../components/globals/IconCard';
+import { ScrollView } from 'react-native-gesture-handler';
+// import IconCard from '../../components/globals/IconCard';
+const index = () => {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
+   <SafeAreaView style={{flex:1,backgroundColor:"#2b1e6bff"}}>
+   <View style={{ width: '95%', marginTop: 10 }}>
+          <TextInput
+            style={indexStyles.input}
+            placeholder="Type here to search"
             />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+          <TouchableOpacity style={indexStyles.SearchIcon}>
+            <Ionicons name="search" size={24} color="black" />
+          </TouchableOpacity>
+        </View>
+            <ScrollView>
+        <View style={{marginTop:40, display:"flex",flexDirection:"row",marginLeft:15,alignItems:"center",gap:10}}>
+          <AntDesign name="double-left" size={24} color="white" />
+          <Text style={{color:"white" ,fontSize:20,fontWeight:"bold",textAlign:"center",marginLeft:120}}>Phones</Text>
+        </View>
+        <Text style={{color:"white",fontWeight:"bold",marginTop:40,marginLeft:15,fontSize:20}}>Brands</Text>
+         <View style={{ width: '100%', marginTop: 20 }}>
+          <FlatList
+            data={phoneData}
+            keyExtractor={(_, idx) => idx.toString()}
+            showsHorizontalScrollIndicator={false}
+            horizontal
+            contentContainerStyle={{ justifyContent: 'center', alignItems: 'center', flexGrow: 1 }}
+            renderItem={({ item }) => (
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+              // <IconCard>{item.icon}</IconCard>
+              <View style={{ alignItems: 'center' }}>
+                <IconCard>{item.icon}</IconCard>
+                <Text style={{ color: 'white', marginTop: 5, fontSize: 14 }}>
+                      {item.name}
+                </Text>
+                 </View>
+            )}
+            />
+        </View>
+        <View style={{marginTop:40, display:"flex",flexDirection:"row",marginLeft:12,alignItems:"center",gap:10}}>
+          <View>
+           <Image style={{height:200, width:200}}source={require('../../assets/images/iphone16.jpg')} />
+          </View>
+          <View>
+           <Image style={{height:200, width:200}}source={require('../../assets/images/iphone16.jpg')} />
+          </View>
+        </View>
+        <View style={{marginTop:40, display:"flex",flexDirection:"row",marginLeft:12,alignItems:"center",gap:10}}>
+          <View>
+           <Image style={{height:200, width:200}}source={require('../../assets/images/iphone16.jpg')} />
+          </View>
+          <View>
+           <Image style={{height:200, width:200}}source={require('../../assets/images/iphone16.jpg')} />
+          </View>
+        </View>
+         <Text style={{color:"white",fontWeight:"bold",marginTop:40,marginLeft:15,fontSize:20}}>other buy</Text>
+         <View style={{ width: '100%', marginTop: 20 }}>
+          <FlatList
+            data={phoneData}
+            keyExtractor={(_, idx) => idx.toString()}
+            showsHorizontalScrollIndicator={false}
+            horizontal
+            contentContainerStyle={{ justifyContent: 'center', alignItems: 'center', flexGrow: 1 }}
+            renderItem={({ item }) => (
+              <IconCard>{item.icon}</IconCard>
+            )}
+            />
+        </View>
+        <View style={{marginTop:40, display:"flex",flexDirection:"row",marginLeft:12,alignItems:"center",gap:10}}>
+          <View>
+           <Image style={{height:200, width:200}}source={require('../../assets/images/iphone16.jpg')} />
+          </View>
+          <View>
+           <Image style={{height:200, width:200}}source={require('../../assets/images/iphone16.jpg')} />
+          </View>
+        </View>
+            </ScrollView>
+   </SafeAreaView>
+  )
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+export default index
+
+const indexStyles = StyleSheet.create({
+   input: {
+    borderRadius: 5,
+    color:'white',
+    fontSize:18,
+    height: 55,
+    width: "100%",
+    padding: 10,
+    backgroundColor: "#aaa1d4ff",
+    marginLeft:10,
+    marginTop:10
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
+  SearchIcon: {
     position: 'absolute',
+    color:"white",
+    top: 20,
+    right: 15,
   },
-});
+})
